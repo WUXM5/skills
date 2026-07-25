@@ -24,3 +24,7 @@ htmlcov/
 .env
 .env.*
 !.env.example
+
+# Local agent guidance
+/AGENTS.md
+/CLAUDE.md
