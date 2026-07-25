@@ -1,0 +1,4 @@
+interface:
+  display_name: "Create Urgent Reminder"
+  short_description: "Create and verify urgent reminders by script, even while locked"
+  default_prompt: "Use $create-urgent-reminder to create and verify an Apple urgent reminder at the time I specify."

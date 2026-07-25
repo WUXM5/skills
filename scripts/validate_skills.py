@@ -15,11 +15,8 @@ EVALS_DIR = ROOT / "evals"
 MANIFEST_PATH = EVALS_DIR / "manifest.json"
 
 NAME_PATTERN = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
-SEMVER_PATTERN = re.compile(
-    r"^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$"
-)
 MARKDOWN_LINK_PATTERN = re.compile(r"\[[^\]]+\]\(([^)]+)\)")
-REQUIRED_FIELDS = ("name", "version", "description")
+REQUIRED_FIELDS = ("name", "description")
 
 
 class FrontmatterError(ValueError):
@@ -114,10 +111,6 @@ def validate_skill(skill_dir: Path) -> list[str]:
             f'{skill_name}: frontmatter name "{metadata["name"]}" does not match '
             "the directory name"
         )
-
-    version = metadata.get("version", "")
-    if version and not SEMVER_PATTERN.fullmatch(version):
-        errors.append(f'{skill_name}: version "{version}" is not valid semver')
 
     description = metadata.get("description", "")
     if len(description) > 1024:
