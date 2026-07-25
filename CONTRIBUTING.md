@@ -11,17 +11,17 @@ Contributions should keep every skill focused, portable, and easy to inspect.
    ```yaml
    ---
    name: example-skill
-   version: 0.1.0
    description: Explain what the skill does and when an agent should use it.
    ---
    ```
 
 4. Keep the main workflow in `SKILL.md`.
-5. Put optional detail in `references/`, deterministic helpers in `scripts/`,
+5. Add `agents/openai.yaml` when the skill needs Codex UI metadata.
+6. Put optional detail in `references/`, deterministic helpers in `scripts/`,
    and reusable static files in `assets/`.
-6. Add `evals/<skill-name>.md` when the skill has behavioral scenarios that
+7. Add `evals/<skill-name>.md` when the skill has behavioral scenarios that
    should be tested repeatedly.
-7. Add the skill to the catalog in `README.md`.
+8. Add the skill to the catalog in `README.md`.
 
 ## Authoring Guidelines
 
@@ -32,7 +32,6 @@ Contributions should keep every skill focused, portable, and easy to inspect.
   that agent.
 - Link to supporting files instead of duplicating their contents.
 - Keep `SKILL.md` under 500 lines. Move optional detail into references.
-- Increment the version whenever installed skill content changes.
 
 ## Validation
 
@@ -47,7 +46,6 @@ The command must complete without errors before a pull request is submitted.
 ## Pull Request Checklist
 
 - The directory name and frontmatter `name` match.
-- The version follows semantic versioning.
 - All local links resolve.
 - New or changed behavior has an evaluation case when practical.
 - `README.md` reflects any added, renamed, or removed skill.
